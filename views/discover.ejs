@@ -1,0 +1,1810 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>UniBuddy - Discover</title>
+	<link rel="icon" type="image/svg+xml" href="/1.svg">
+	<link rel="shortcut icon" type="image/svg+xml" href="/1.svg">
+	<link rel="stylesheet" href="/styles.css" />
+	<!-- Tailwind CSS - Production ready -->
+	<script>
+		tailwind = {
+			config: {
+				theme: {
+					extend: {
+						colors: {
+							violet: {
+								500: '#642b93',
+								600: '#5a2584',
+								700: '#4f1f75',
+								200: '#c4a1d6',
+								100: '#d9c2e6',
+								50: '#ede3f2'
+							}
+						}
+					}
+				}
+			}
+		}
+	</script>
+	<script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-white text-black">
+    <header class="sticky top-0 z-10 bg-violet-500 text-white border-b border-violet-600">
+        <div class="max-w-6xl mx-auto px-4 py-4">
+            <!-- Main Header Row -->
+            <div class="flex items-center justify-between">
+                <a href="/" class="flex items-center space-x-3 hover:opacity-80 transition-opacity">
+                    <img src="/1.svg" alt="UniBuddy Logo" class="h-12 w-12 md:h-16 md:w-16">
+                    <span class="text-xl md:text-2xl font-semibold tracking-tight">UniBuddy</span>
+                </a>
+                
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex space-x-2">
+                    <a href="/?tab=buddies" class="inline-flex items-center px-4 py-2 rounded-md text-sm <%= tab==='buddies' ? 'bg-white text-violet-600' : 'bg-violet-500 text-white border border-white hover:bg-white hover:text-violet-600' %>">Buddies</a>
+                    <a href="/?tab=events" class="inline-flex items-center px-4 py-2 rounded-md text-sm <%= tab==='events' ? 'bg-white text-violet-600' : 'bg-violet-500 text-white border border-white hover:bg-white hover:text-violet-600' %>">Events</a>
+                    <a href="/?tab=about" class="inline-flex items-center px-4 py-2 rounded-md text-sm <%= tab==='about' ? 'bg-white text-violet-600' : 'bg-violet-500 text-white border border-white hover:bg-white hover:text-violet-600' %>">About/Privacy</a>
+            </nav>
+                
+                <!-- Mobile Menu Button -->
+                <button id="mobileMenuButton" class="md:hidden p-2 rounded-md hover:bg-violet-600 transition-colors">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+            
+            <!-- Mobile Navigation Menu -->
+            <div id="mobileMenu" class="hidden md:hidden mt-4 pb-4 border-t border-violet-400 pt-4">
+                <nav class="flex flex-col space-y-2">
+                    <a href="/?tab=buddies" class="mobile-menu-link inline-flex items-center px-4 py-3 rounded-md text-sm <%= tab==='buddies' ? 'bg-white text-violet-600' : 'bg-violet-500 text-white border border-white hover:bg-white hover:text-violet-600' %>">Buddies</a>
+                    <a href="/?tab=events" class="mobile-menu-link inline-flex items-center px-4 py-3 rounded-md text-sm <%= tab==='events' ? 'bg-white text-violet-600' : 'bg-violet-500 text-white border border-white hover:bg-white hover:text-violet-600' %>">Events</a>
+                    <a href="/?tab=about" class="mobile-menu-link inline-flex items-center px-4 py-3 rounded-md text-sm <%= tab==='about' ? 'bg-white text-violet-600' : 'bg-violet-500 text-white border border-white hover:bg-white hover:text-violet-600' %>">About/Privacy</a>
+            </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 py-8">
+		<% if (tab === 'about') { %>
+			<section class="max-w-4xl mx-auto">
+				<div class="bg-white rounded-2xl border border-violet-200 shadow-lg p-8">
+					<h2 class="text-3xl font-bold text-violet-600 mb-8 text-center">About UniBuddy</h2>
+					
+					<div class="space-y-8">
+						<!-- Purpose Section -->
+						<div class="bg-violet-50 rounded-xl p-6 border-l-4 border-violet-500">
+							<h3 class="text-xl font-semibold text-violet-700 mb-4">Purpose & Mission</h3>
+							<p class="text-gray-700 leading-relaxed mb-4">
+								UZH Buddy Finder is designed to help new master's students at the University of Zurich (UZH) 
+								connect with study buddies and find casual event companions. Starting university in a new 
+								environment can be challenging, and we believe that meaningful connections make the journey 
+								more enjoyable and successful.
+							</p>
+							<p class="text-gray-700 leading-relaxed">
+								Whether you're looking for someone to study with for your upcoming exams, want to explore 
+								Zurich together, or simply need a companion for university events, this platform helps you 
+								find like-minded peers who share your interests and goals.
+							</p>
+						</div>
+
+						<!-- How It Works -->
+						<div class="bg-blue-50 rounded-xl p-6 border-l-4 border-blue-500">
+							<h3 class="text-xl font-semibold text-blue-700 mb-4">How It Works</h3>
+							<div class="grid md:grid-cols-2 gap-4">
+								<div>
+									<h4 class="font-semibold text-blue-600 mb-2">For Study Buddies:</h4>
+									<ul class="text-gray-700 space-y-1 text-sm">
+										<li>• Create a profile with your interests and languages</li>
+										<li>• Browse other students' profiles</li>
+										<li>• Filter by interests, programs, or languages</li>
+										<li>• Connect directly via contact information</li>
+									</ul>
+								</div>
+								<div>
+									<h4 class="font-semibold text-blue-600 mb-2">For Events:</h4>
+									<ul class="text-gray-700 space-y-1 text-sm">
+										<li>• Post event intentions or invitations</li>
+										<li>• Browse events by category and date</li>
+										<li>• Filter by location and language</li>
+										<li>• Contact organizers directly</li>
+									</ul>
+								</div>
+							</div>
+						</div>
+
+						<!-- Privacy Section -->
+						<div class="bg-green-50 rounded-xl p-6 border-l-4 border-green-500">
+							<h3 class="text-xl font-semibold text-green-700 mb-4">Privacy & Data Protection</h3>
+							<div class="space-y-4">
+								<div>
+									<h4 class="font-semibold text-green-600 mb-2">No Registration Required</h4>
+									<p class="text-gray-700 text-sm">
+										We don't require any login or registration. Simply create your profile or post events 
+										directly without creating an account.
+									</p>
+								</div>
+								<div>
+									<h4 class="font-semibold text-green-600 mb-2">Public Information Only</h4>
+									<p class="text-gray-700 text-sm">
+										All information you share is public and visible to everyone. Only include information 
+										you're comfortable sharing publicly. Avoid sharing sensitive personal details like 
+										addresses, financial information, or private contact methods.
+									</p>
+								</div>
+								<div>
+									<h4 class="font-semibold text-green-600 mb-2">Data Storage</h4>
+									<p class="text-gray-700 text-sm">
+										Your posts are stored in our database and remain visible until you contact us to 
+										remove them. We don't track your browsing behavior or collect analytics data.
+									</p>
+								</div>
+								<div>
+									<h4 class="font-semibold text-green-600 mb-2">Contact Information</h4>
+									<p class="text-gray-700 text-sm">
+										Only share contact information you're comfortable with others seeing. Consider using 
+										university email addresses or social media handles rather than personal phone numbers.
+									</p>
+								</div>
+							</div>
+						</div>
+
+						<!-- Guidelines -->
+						<div class="bg-yellow-50 rounded-xl p-6 border-l-4 border-yellow-500">
+							<h3 class="text-xl font-semibold text-yellow-700 mb-4">Community Guidelines</h3>
+							<div class="space-y-3">
+								<div class="flex items-start space-x-3">
+									<span class="text-yellow-600 font-bold">✓</span>
+									<p class="text-gray-700 text-sm">Be respectful and inclusive in all interactions</p>
+								</div>
+								<div class="flex items-start space-x-3">
+									<span class="text-yellow-600 font-bold">✓</span>
+									<p class="text-gray-700 text-sm">Keep content relevant to university life and student activities</p>
+								</div>
+								<div class="flex items-start space-x-3">
+									<span class="text-yellow-600 font-bold">✓</span>
+									<p class="text-gray-700 text-sm">Use appropriate language and avoid spam or promotional content</p>
+								</div>
+								<div class="flex items-start space-x-3">
+									<span class="text-yellow-600 font-bold">✓</span>
+									<p class="text-gray-700 text-sm">Report any inappropriate content or behavior</p>
+								</div>
+								<div class="flex items-start space-x-3">
+									<span class="text-yellow-600 font-bold">✓</span>
+									<p class="text-gray-700 text-sm">Meet in public places for first-time encounters</p>
+								</div>
+							</div>
+						</div>
+
+						<!-- AI Disclosure -->
+						<div class="bg-purple-50 rounded-xl p-6 border-l-4 border-purple-500">
+							<h3 class="text-xl font-semibold text-purple-700 mb-4">AI Disclosure</h3>
+							<p class="text-gray-700 leading-relaxed mb-4">
+								This application was developed with no assistance of generative AI tools. All decisions
+								 regarding functionality, design choices, and content were made by human developers.
+							</p>
+							<p class="text-gray-700 leading-relaxed">
+								No AI assistance was used in the development. The concepts, privacy considerations, and community
+								guidelines were established by human developers with the UZH student community in mind.
+							</p>
+						</div>
+
+						<!-- Contact & Support -->
+						<div class="bg-gray-50 rounded-xl p-6 border-l-4 border-gray-500">
+							<h3 class="text-xl font-semibold text-gray-700 mb-4">Contact & Support</h3>
+							<p class="text-gray-700 leading-relaxed mb-4">
+								If you have questions, need to report inappropriate content, or want to request removal 
+								of your posts, please contact the development team through the university channels.
+							</p>
+							<div class="bg-white rounded-lg p-4 border border-gray-200">
+								<p class="text-sm text-gray-600">
+									<strong>Note:</strong> This is a student project designed to help the UZH community. 
+									For urgent matters or safety concerns, please contact university security or student services directly.
+								</p>
+							</div>
+						</div>
+
+						<!-- Footer Note -->
+						<div class="text-center pt-6 border-t border-gray-200">
+							<p class="text-sm text-gray-500 mb-4">
+								Built with ❤️ for the UZH Master's student community
+							</p>
+							<div class="flex justify-center">
+								<img src="/2.svg" alt="UZH University Logo" class="h-16 w-auto opacity-60">
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+		<% } %>
+
+		<% if (tab === 'buddies') { %>
+        <section class="filters bg-white border border-violet-200 rounded-xl p-5 mb-6">
+			<h2 class="text-xl font-semibold">Find Buddies</h2>
+			<div class="filter-row">
+				<input class="px-3 py-2 rounded-md border border-black bg-white text-black placeholder:text-neutral-500" type="text" id="buddy-interests" placeholder="Interests (e.g., AI,Hiking)" />
+				<input class="px-3 py-2 rounded-md border border-black bg-white text-black placeholder:text-neutral-500" type="text" id="buddy-program" placeholder="Program/Department (free text)" />
+				<input class="px-3 py-2 rounded-md border border-black bg-white text-black placeholder:text-neutral-500" type="text" id="buddy-language" placeholder="Language tag (e.g., EN)" />
+			</div>
+			<div class="actions">
+                <button onclick="openCreateBuddyModal()" class="inline-flex items-center px-4 py-2 rounded-md bg-violet-500 text-white hover:bg-violet-600">Create Buddy Profile</button>
+			</div>
+		</section>
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="buddy-cards">
+			<!-- Buddy cards will be loaded here via JavaScript -->
+		</section>
+		
+		<!-- Buddy Loading Spinner -->
+		<div id="buddy-loading" class="hidden flex justify-center items-center py-12 bg-gray-50 rounded-lg">
+			<div class="flex flex-col items-center space-y-4">
+				<div class="animate-spin rounded-full h-16 w-16 border-4 border-violet-200 border-t-violet-500"></div>
+				<p class="text-gray-600 text-lg font-medium">Loading buddies...</p>
+				</div>
+					</div>
+		
+		<!-- Buddy Pagination -->
+		<div id="buddy-pagination" class="hidden">
+			<!-- Pagination will be loaded here via JavaScript -->
+				</div>
+		<% } %>
+
+		<% if (tab === 'events') { %>
+        <section class="filters bg-white border border-violet-200 rounded-xl p-5 mb-6">
+			<h2>Find Events</h2>
+			<div class="filter-row">
+                <select id="event-category" class="px-3 py-2 rounded-md border border-violet-500 bg-white text-black">
+					<option value="">All Categories</option>
+					<option>Parties</option>
+					<option>Study</option>
+					<option>Sports</option>
+					<option>Culture</option>
+					<option>Other</option>
+				</select>
+                <input class="px-3 py-2 rounded-md border border-violet-500 bg-white text-black" type="date" id="event-date" />
+                <input class="px-3 py-2 rounded-md border border-violet-500 bg-white text-black placeholder:text-neutral-500" type="text" id="event-location" placeholder="Location" />
+                <input class="px-3 py-2 rounded-md border border-violet-500 bg-white text-black placeholder:text-neutral-500" type="text" id="event-language" placeholder="Language tag (e.g., EN)" />
+			</div>
+			<div class="actions">
+                <button onclick="openCreateEventModal()" class="inline-flex items-center px-4 py-2 rounded-md bg-violet-500 text-white hover:bg-violet-600">Post an Event Intention</button>
+			</div>
+		</section>
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="event-cards">
+			<!-- Event cards will be loaded here via JavaScript -->
+		</section>
+		
+		<!-- Event Loading Spinner -->
+		<div id="event-loading" class="hidden flex justify-center items-center py-12 bg-gray-50 rounded-lg">
+			<div class="flex flex-col items-center space-y-4">
+				<div class="animate-spin rounded-full h-16 w-16 border-4 border-violet-200 border-t-violet-500"></div>
+				<p class="text-gray-600 text-lg font-medium">Loading events...</p>
+			</div>
+		</div>
+		
+		<!-- Event Pagination -->
+		<div id="event-pagination" class="hidden">
+			<!-- Pagination will be loaded here via JavaScript -->
+		</div>
+		<% } %>
+	</main>
+
+    <footer class="border-t border-violet-600 bg-violet-500 mt-10 text-white">
+        <div class="max-w-6xl mx-auto px-4 py-8">
+            <!-- Main Footer Content -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-6">
+                <!-- About Section -->
+                <div>
+                    <h3 class="text-lg font-semibold mb-3">About UniBuddy</h3>
+                    <p class="text-sm text-violet-100 mb-3">
+                        Connecting UZH Master's students for study groups, events, and meaningful friendships.
+                    </p>
+                    <p class="text-xs text-violet-200">
+                        Built with ❤️ for the UZH community
+                    </p>
+                </div>
+                
+                <!-- Quick Links -->
+                <div>
+                    <h3 class="text-lg font-semibold mb-3">Quick Links</h3>
+                    <div class="space-y-2">
+                        <a href="/?tab=about" class="block text-sm text-violet-100 hover:text-white transition-colors">About / Privacy / AI Disclosure</a>
+                        <a href="/?tab=buddies" class="block text-sm text-violet-100 hover:text-white transition-colors">Find Study Buddies</a>
+                        <a href="/?tab=events" class="block text-sm text-violet-100 hover:text-white transition-colors">Browse Events</a>
+                    </div>
+                </div>
+                
+                <!-- UZH Logo Section -->
+                <div class="flex flex-col items-center md:items-end">
+                    <!-- <h3 class="text-lg font-semibold mb-3">University of Zurich</h3> -->
+                    <img src="/2.svg" alt="UZH University Logo" class="h-32 w-32 object-contain mb-3">
+                    <p class="text-xs text-violet-200 text-center md:text-right">
+                        Empowering students to connect and collaborate
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Bottom Bar -->
+            <div class="border-t border-violet-400 pt-4 flex flex-col md:flex-row justify-between items-center gap-4">
+                <div class="text-sm text-violet-200">
+                    © 2025 UniBuddy. All rights reserved.
+                </div>
+                <div class="flex items-center gap-3">
+                    <a href="/?tab=about" class="inline-flex items-center px-3 py-1.5 rounded-md bg-white text-violet-600 hover:bg-violet-100 text-sm font-medium transition-colors">About / Privacy</a>
+                    <button id="adminButton" onclick="handleAdminAction()" class="inline-flex items-center px-3 py-1.5 rounded-md border border-white text-white hover:bg-white hover:text-violet-600 text-sm font-medium transition-colors">
+                        <span id="adminButtonText">Admin Console</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+	<script src="/filters.js"></script>
+	
+	<!-- Event Details Modal -->
+	<div id="eventModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center">
+		<div class="bg-white rounded-lg p-6 max-w-2xl w-full mx-4 max-h-[90vh] overflow-y-auto">
+			<div class="flex justify-between items-center mb-4">
+				<h3 class="text-xl font-semibold text-violet-600" id="eventModalTitle">Event Details</h3>
+				<button onclick="closeEventModal()" class="text-gray-500 hover:text-gray-700 text-2xl">&times;</button>
+			</div>
+			
+			<div id="eventModalContent" class="space-y-4">
+				<!-- Event details will be populated here -->
+			</div>
+			
+			<div class="mt-6 pt-4 border-t border-gray-200">
+				<h4 class="font-semibold text-gray-700 mb-3">Interested in this event?</h4>
+				<div class="bg-violet-50 rounded-lg p-4">
+					<p class="text-sm text-gray-600 mb-2">Contact the organizer directly:</p>
+					<div class="flex items-center justify-between">
+						<div>
+							<p class="font-medium" id="eventOrganizerName"></p>
+							<p class="text-sm text-violet-600" id="eventOrganizerContact"></p>
+						</div>
+						<button onclick="copyContactInfo()" class="bg-violet-500 text-white px-4 py-2 rounded-md hover:bg-violet-600 text-sm">
+							Copy Contact
+						</button>
+					</div>
+				</div>
+			</div>
+			
+			<div class="mt-4 flex gap-3">
+				<button onclick="closeEventModal()" class="flex-1 bg-gray-300 text-gray-700 px-4 py-2 rounded-md hover:bg-gray-400">Close</button>
+			</div>
+		</div>
+	</div>
+	
+	<!-- Create Event Modal -->
+	<div id="createEventModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center">
+		<div class="bg-white rounded-lg p-6 max-w-2xl w-full mx-4 max-h-[90vh] overflow-y-auto">
+			<div class="flex justify-between items-center mb-4">
+				<h3 class="text-xl font-semibold text-violet-600">Post an Event Intention</h3>
+				<button onclick="closeCreateEventModal()" class="text-gray-500 hover:text-gray-700 text-2xl">&times;</button>
+			</div>
+			
+			<form id="createEventForm" method="post" action="/events">
+				<div class="space-y-4">
+					<div>
+						<label class="block text-sm font-medium text-gray-700 mb-2">Event Title *</label>
+						<input type="text" name="title" id="createEventTitle" class="w-full px-3 py-2 border border-gray-300 bg-white text-black rounded-md focus:outline-none focus:ring-2 focus:ring-violet-500" required maxlength="80" placeholder="Going to XYZ Party">
+					</div>
+					<div>
+						<label class="block text-sm font-medium text-gray-700 mb-2">Short Message (≤280 characters)</label>
+						<textarea name="message" id="createEventMessage" rows="3" class="w-full px-3 py-2 border border-gray-300 bg-white text-black rounded-md focus:outline-none focus:ring-2 focus:ring-violet-500" maxlength="280" placeholder="Hello, I'm going to ... who wants to join?"></textarea>
+					</div>
+					<div class="grid grid-cols-2 gap-4">
+						<div>
+							<label class="block text-sm font-medium text-gray-700 mb-2">Date</label>
+							<input type="date" name="date" id="createEventDate" class="w-full px-3 py-2 border border-gray-300 bg-white text-black rounded-md focus:outline-none focus:ring-2 focus:ring-violet-500">
+						</div>
+						<div>
+							<label class="block text-sm font-medium text-gray-700 mb-2">Time</label>
+							<input type="time" name="time" id="createEventTime" class="w-full px-3 py-2 border border-gray-300 bg-white text-black rounded-md focus:outline-none focus:ring-2 focus:ring-violet-500">
+						</div>
+					</div>
+					<div>
+						<label class="block text-sm font-medium text-gray-700 mb-2">Location</label>
+						<input type="text" name="place" id="createEventPlace" class="w-full px-3 py-2 border border-gray-300 bg-white text-black rounded-md focus:outline-none focus:ring-2 focus:ring-violet-500" placeholder="Location text">
+					</div>
+					<div>
+						<label class="block text-sm font-medium text-gray-700 mb-2">Category</label>
+						<select name="category" id="createEventCategory" class="w-full px-3 py-2 border border-gray-300 bg-white text-black rounded-md focus:outline-none focus:ring-2 focus:ring-violet-500">
+							<option value="Parties">Parties</option>
+							<option value="Study">Study</option>
+							<option value="Sports">Sports</option>
+							<option value="Culture">Culture</option>
+							<option value="Other">Other</option>
+						</select>
+					</div>
+					<div>
+						<label class="block text-sm font-medium text-gray-700 mb-2">Language(s) (comma-separated tags)</label>
+						<input type="text" name="languages" id="createEventLanguages" class="w-full px-3 py-2 border border-gray-300 bg-white text-black rounded-md focus:outline-none focus:ring-2 focus:ring-violet-500" placeholder="EN,DE">
+					</div>
+					<div class="grid grid-cols-2 gap-4">
+						<div>
+							<label class="block text-sm font-medium text-gray-700 mb-2">Organizer Name *</label>
+							<input type="text" name="organizer_name" id="createEventOrganizerName" class="w-full px-3 py-2 border border-gray-300 bg-white text-black rounded-md focus:outline-none focus:ring-2 focus:ring-violet-500" required>
+						</div>
+						<div>
+							<label class="block text-sm font-medium text-gray-700 mb-2">Contact *</label>
+							<input type="text" name="organizer_contact" id="createEventOrganizerContact" class="w-full px-3 py-2 border border-gray-300 bg-white text-black rounded-md focus:outline-none focus:ring-2 focus:ring-violet-500" required placeholder="email or handle">
+						</div>
+					</div>
+				</div>
+				
+				<div class="mt-6 flex gap-3">
+					<button type="submit" class="flex-1 bg-violet-500 text-white px-4 py-2 rounded-md hover:bg-violet-600">Post Event</button>
+					<button type="button" onclick="closeCreateEventModal()" class="flex-1 bg-gray-300 text-gray-700 px-4 py-2 rounded-md hover:bg-gray-400">Cancel</button>
+				</div>
+			</form>
+		</div>
+	</div>
+	
+	<!-- Create Buddy Modal -->
+	<div id="createBuddyModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center">
+		<div class="bg-white rounded-lg p-6 max-w-2xl w-full mx-4 max-h-[90vh] overflow-y-auto">
+			<div class="flex justify-between items-center mb-4">
+				<h3 class="text-xl font-semibold text-violet-600">Create Buddy Profile</h3>
+				<button onclick="closeCreateBuddyModal()" class="text-gray-500 hover:text-gray-700 text-2xl">&times;</button>
+			</div>
+			
+			<form id="createBuddyForm" method="post" action="/buddies">
+				<div id="createBuddyError" class="hidden bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4"></div>
+				<div id="createBuddySuccess" class="hidden bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded mb-4"></div>
+				<div class="space-y-4">
+					<div>
+						<label class="block text-sm font-medium text-gray-700 mb-2">Display Name *</label>
+						<input type="text" name="display_name" id="createBuddyName" class="w-full px-3 py-2 border border-gray-300 bg-white text-black rounded-md focus:outline-none focus:ring-2 focus:ring-violet-500" required maxlength="60">
+					</div>
+					<div>
+						<label class="block text-sm font-medium text-gray-700 mb-2">Short Bio (≤140 characters)</label>
+						<textarea name="bio" id="createBuddyBio" rows="3" class="w-full px-3 py-2 border border-gray-300 bg-white text-black rounded-md focus:outline-none focus:ring-2 focus:ring-violet-500" maxlength="140" oninput="updateCreateBioCounter()"></textarea>
+						<div class="text-right text-sm text-gray-500 mt-1">
+							<span id="createBioCounter">0</span>/140 characters
+						</div>
+					</div>
+					<div>
+						<label class="block text-sm font-medium text-gray-700 mb-2">Interests (comma-separated tags)</label>
+						<input type="text" name="interests" id="createBuddyInterests" class="w-full px-3 py-2 border border-gray-300 bg-white text-black rounded-md focus:outline-none focus:ring-2 focus:ring-violet-500" placeholder="AI,Hiking,Chess">
+					</div>
+					<div>
+						<label class="block text-sm font-medium text-gray-700 mb-2">Language(s) (comma-separated tags)</label>
+						<input type="text" name="languages" id="createBuddyLanguages" class="w-full px-3 py-2 border border-gray-300 bg-white text-black rounded-md focus:outline-none focus:ring-2 focus:ring-violet-500" placeholder="EN,DE">
+					</div>
+					<div>
+						<label class="block text-sm font-medium text-gray-700 mb-2">Contact *</label>
+						<input type="text" name="contact" id="createBuddyContact" class="w-full px-3 py-2 border border-gray-300 bg-white text-black rounded-md focus:outline-none focus:ring-2 focus:ring-violet-500" required placeholder="email or handle">
+					</div>
+				</div>
+				
+				<div class="mt-6 flex gap-3">
+					<button type="submit" class="flex-1 bg-violet-500 text-white px-4 py-2 rounded-md hover:bg-violet-600">Create Profile</button>
+					<button type="button" onclick="closeCreateBuddyModal()" class="flex-1 bg-gray-300 text-gray-700 px-4 py-2 rounded-md hover:bg-gray-400">Cancel</button>
+				</div>
+			</form>
+		</div>
+	</div>
+	
+	<!-- Edit Buddy Modal -->
+	<div id="editBuddyModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center">
+		<div class="bg-white rounded-lg p-6 max-w-2xl w-full mx-4 max-h-[90vh] overflow-y-auto">
+			<div class="flex justify-between items-center mb-4">
+				<h3 class="text-xl font-semibold text-violet-600">Edit Buddy Profile</h3>
+				<button onclick="closeEditBuddyModal()" class="text-gray-500 hover:text-gray-700 text-2xl">&times;</button>
+			</div>
+			
+			<form id="editBuddyForm" method="post" action="">
+				<input type="hidden" name="admin" value="<%= adminToken || '' %>" />
+				<div id="editBuddyError" class="hidden bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4"></div>
+				<div id="editBuddySuccess" class="hidden bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded mb-4"></div>
+				<div class="space-y-4">
+					<div>
+						<label class="block text-sm font-medium text-gray-700 mb-2">Display Name</label>
+						<input type="text" name="display_name" id="editBuddyName" class="w-full px-3 py-2 border border-gray-300 bg-white text-black rounded-md focus:outline-none focus:ring-2 focus:ring-violet-500" required>
+					</div>
+					<div>
+						<label class="block text-sm font-medium text-gray-700 mb-2">Bio</label>
+						<textarea name="bio" id="editBuddyBio" rows="3" class="w-full px-3 py-2 border border-gray-300 bg-white text-black rounded-md focus:outline-none focus:ring-2 focus:ring-violet-500" maxlength="140"></textarea>
+					</div>
+					<div>
+						<label class="block text-sm font-medium text-gray-700 mb-2">Interests (comma-separated)</label>
+						<input type="text" name="interests" id="editBuddyInterests" class="w-full px-3 py-2 border border-gray-300 bg-white text-black rounded-md focus:outline-none focus:ring-2 focus:ring-violet-500">
+					</div>
+					<div>
+						<label class="block text-sm font-medium text-gray-700 mb-2">Languages (comma-separated)</label>
+						<input type="text" name="languages" id="editBuddyLanguages" class="w-full px-3 py-2 border border-gray-300 bg-white text-black rounded-md focus:outline-none focus:ring-2 focus:ring-violet-500">
+					</div>
+					<div>
+						<label class="block text-sm font-medium text-gray-700 mb-2">Contact</label>
+						<input type="text" name="contact" id="editBuddyContact" class="w-full px-3 py-2 border border-gray-300 bg-white text-black rounded-md focus:outline-none focus:ring-2 focus:ring-violet-500" required>
+					</div>
+				</div>
+				
+				<div class="mt-6 flex gap-3">
+					<button type="submit" class="flex-1 bg-violet-500 text-white px-4 py-2 rounded-md hover:bg-violet-600">Update Profile</button>
+					<button type="button" onclick="closeEditBuddyModal()" class="flex-1 bg-gray-300 text-gray-700 px-4 py-2 rounded-md hover:bg-gray-400">Cancel</button>
+				</div>
+			</form>
+		</div>
+	</div>
+	
+	<!-- Edit Event Modal -->
+	<div id="editEventModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center">
+		<div class="bg-white rounded-lg p-6 max-w-2xl w-full mx-4 max-h-[90vh] overflow-y-auto">
+			<div class="flex justify-between items-center mb-4">
+				<h3 class="text-xl font-semibold text-violet-600">Edit Event</h3>
+				<button onclick="closeEditEventModal()" class="text-gray-500 hover:text-gray-700 text-2xl">&times;</button>
+			</div>
+			
+			<form id="editEventForm" method="post" action="">
+				<input type="hidden" name="admin" value="<%= adminToken || '' %>" />
+				<div id="editEventError" class="hidden bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4"></div>
+				<div id="editEventSuccess" class="hidden bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded mb-4"></div>
+				<div class="space-y-4">
+					<div>
+						<label class="block text-sm font-medium text-gray-700 mb-2">Event Title</label>
+						<input type="text" name="title" id="editEventTitle" class="w-full px-3 py-2 border border-gray-300 bg-white text-black rounded-md focus:outline-none focus:ring-2 focus:ring-violet-500" required>
+					</div>
+					<div>
+						<label class="block text-sm font-medium text-gray-700 mb-2">Description</label>
+						<textarea name="message" id="editEventMessage" rows="3" class="w-full px-3 py-2 border border-gray-300 bg-white text-black rounded-md focus:outline-none focus:ring-2 focus:ring-violet-500" maxlength="280"></textarea>
+					</div>
+					<div class="grid grid-cols-2 gap-4">
+						<div>
+							<label class="block text-sm font-medium text-gray-700 mb-2">Date</label>
+							<input type="date" name="date" id="editEventDate" class="w-full px-3 py-2 border border-gray-300 bg-white text-black rounded-md focus:outline-none focus:ring-2 focus:ring-violet-500">
+						</div>
+						<div>
+							<label class="block text-sm font-medium text-gray-700 mb-2">Time</label>
+							<input type="time" name="time" id="editEventTime" class="w-full px-3 py-2 border border-gray-300 bg-white text-black rounded-md focus:outline-none focus:ring-2 focus:ring-violet-500">
+						</div>
+					</div>
+					<div>
+						<label class="block text-sm font-medium text-gray-700 mb-2">Location</label>
+						<input type="text" name="place" id="editEventPlace" class="w-full px-3 py-2 border border-gray-300 bg-white text-black rounded-md focus:outline-none focus:ring-2 focus:ring-violet-500">
+					</div>
+					<div>
+						<label class="block text-sm font-medium text-gray-700 mb-2">Category</label>
+						<select name="category" id="editEventCategory" class="w-full px-3 py-2 border border-gray-300 bg-white text-black rounded-md focus:outline-none focus:ring-2 focus:ring-violet-500">
+							<option value="Parties">Parties</option>
+							<option value="Study">Study</option>
+							<option value="Sports">Sports</option>
+							<option value="Culture">Culture</option>
+							<option value="Other">Other</option>
+						</select>
+					</div>
+					<div>
+						<label class="block text-sm font-medium text-gray-700 mb-2">Languages (comma-separated)</label>
+						<input type="text" name="languages" id="editEventLanguages" class="w-full px-3 py-2 border border-gray-300 bg-white text-black rounded-md focus:outline-none focus:ring-2 focus:ring-violet-500">
+					</div>
+					<div class="grid grid-cols-2 gap-4">
+						<div>
+							<label class="block text-sm font-medium text-gray-700 mb-2">Organizer Name</label>
+							<input type="text" name="organizer_name" id="editEventOrganizerName" class="w-full px-3 py-2 border border-gray-300 bg-white text-black rounded-md focus:outline-none focus:ring-2 focus:ring-violet-500" required>
+						</div>
+						<div>
+							<label class="block text-sm font-medium text-gray-700 mb-2">Organizer Contact</label>
+							<input type="text" name="organizer_contact" id="editEventOrganizerContact" class="w-full px-3 py-2 border border-gray-300 bg-white text-black rounded-md focus:outline-none focus:ring-2 focus:ring-violet-500" required>
+						</div>
+					</div>
+				</div>
+				
+				<div class="mt-6 flex gap-3">
+					<button type="submit" class="flex-1 bg-violet-500 text-white px-4 py-2 rounded-md hover:bg-violet-600">Update Event</button>
+					<button type="button" onclick="closeEditEventModal()" class="flex-1 bg-gray-300 text-gray-700 px-4 py-2 rounded-md hover:bg-gray-400">Cancel</button>
+				</div>
+			</form>
+		</div>
+	</div>
+	
+	<!-- Admin Verification Modal -->
+	<div id="adminModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center">
+		<div class="bg-white rounded-lg p-6 max-w-md w-full mx-4">
+			<h3 class="text-lg font-semibold mb-4">Admin Console Access</h3>
+			<p class="text-gray-600 mb-4">Please enter the verification code to access admin functions:</p>
+			<input type="password" id="adminCode" placeholder="Enter verification code" class="w-full px-3 py-2 border border-white bg-white text-black rounded-md mb-4 focus:outline-none focus:ring-2 focus:ring-violet-500">
+			<div class="flex gap-3">
+				<button onclick="verifyAdminCode()" class="flex-1 bg-violet-500 text-white px-4 py-2 rounded-md hover:bg-violet-600">Verify</button>
+				<button onclick="hideAdminPopup()" class="flex-1 bg-gray-300 text-gray-700 px-4 py-2 rounded-md hover:bg-gray-400">Cancel</button>
+			</div>
+		</div>
+	</div>
+	
+	<!-- Admin Logout Modal -->
+	<div id="adminLogoutModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center">
+		<div class="bg-white rounded-lg p-6 max-w-md w-full mx-4">
+			<h3 class="text-lg font-semibold mb-4">Admin Logout</h3>
+			<p class="text-gray-600 mb-4">Are you sure you want to logout from admin console?</p>
+			<div class="flex gap-3">
+				<button onclick="logoutAdmin()" class="flex-1 bg-red-500 text-white px-4 py-2 rounded-md hover:bg-red-600">Logout</button>
+				<button onclick="hideLogoutModal()" class="flex-1 bg-gray-300 text-gray-700 px-4 py-2 rounded-md hover:bg-gray-400">Cancel</button>
+			</div>
+		</div>
+	</div>
+
+	<script>
+		
+		// Mobile Menu Functions
+		function toggleMobileMenu() {
+			const mobileMenu = document.getElementById('mobileMenu');
+			const menuButton = document.getElementById('mobileMenuButton');
+			
+			if (mobileMenu.classList.contains('hidden')) {
+				mobileMenu.classList.remove('hidden');
+				// Change hamburger to X
+				menuButton.innerHTML = `
+					<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+						<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+					</svg>
+				`;
+			} else {
+				mobileMenu.classList.add('hidden');
+				// Change X back to hamburger
+				menuButton.innerHTML = `
+					<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+						<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+					</svg>
+				`;
+			}
+		}
+		
+		function closeMobileMenu() {
+			const mobileMenu = document.getElementById('mobileMenu');
+			const menuButton = document.getElementById('mobileMenuButton');
+			
+			mobileMenu.classList.add('hidden');
+			// Change X back to hamburger
+			menuButton.innerHTML = `
+				<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+					<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+				</svg>
+			`;
+		}
+		
+		// Initialize mobile menu event listeners when DOM is loaded
+		document.addEventListener('DOMContentLoaded', function() {
+			// Check admin status on page load
+			checkAdminStatus();
+			
+			// Load initial data based on current tab
+			const currentTab = '<%= tab %>';
+			if (currentTab === 'buddies') {
+				loadBuddies();
+				setupBuddyFilters();
+			} else if (currentTab === 'events') {
+				loadEvents();
+				setupEventFilters();
+			}
+			
+			// Add click handlers to all navigation links to maintain admin status
+			document.addEventListener('click', function(event) {
+				const target = event.target.closest('a');
+				if (target && target.href && !target.href.startsWith('mailto:') && !target.href.startsWith('tel:')) {
+					const isLoggedIn = localStorage.getItem(ADMIN_STORAGE_KEY) === 'true';
+					if (isLoggedIn && target.href.includes(window.location.origin)) {
+						// Add admin parameter to internal links
+						const url = new URL(target.href);
+						if (!url.searchParams.has('admin')) {
+							url.searchParams.set('admin', ADMIN_CODE);
+							target.href = url.toString();
+						}
+					}
+				}
+			});
+			
+			// Mobile menu button click handler
+			const mobileMenuButton = document.getElementById('mobileMenuButton');
+			if (mobileMenuButton) {
+				mobileMenuButton.addEventListener('click', function(e) {
+					e.preventDefault();
+					e.stopPropagation();
+					toggleMobileMenu();
+				});
+			}
+			
+			// Mobile menu links click handlers
+			const mobileMenuLinks = document.querySelectorAll('.mobile-menu-link');
+			mobileMenuLinks.forEach(function(link) {
+				link.addEventListener('click', function() {
+					closeMobileMenu();
+				});
+			});
+			
+			// Close mobile menu when clicking outside
+			document.addEventListener('click', function(event) {
+				const mobileMenu = document.getElementById('mobileMenu');
+				const menuButton = document.getElementById('mobileMenuButton');
+				
+				if (mobileMenu && menuButton && 
+					!mobileMenu.contains(event.target) && 
+					!menuButton.contains(event.target)) {
+					closeMobileMenu();
+				}
+			});
+		});
+		
+		// API Functions for Server-side Pagination and Filtering
+		let currentBuddyPage = 1;
+		let currentEventPage = 1;
+		let buddyFilters = {};
+		let eventFilters = {};
+		
+		// Load buddies from API
+		async function loadBuddies(page = 1) {
+			try {
+				// Show loading spinner
+				showBuddyLoading();
+				
+				// Add minimum delay to make loading visible
+				const minDelay = new Promise(resolve => setTimeout(resolve, 500));
+				
+				const params = new URLSearchParams({
+					page: page,
+					limit: 12,
+					...buddyFilters
+				});
+				
+				const response = await fetch(`/api/buddies?${params}`);
+				const data = await response.json();
+				
+				// Wait for minimum delay
+				await minDelay;
+				
+				if (response.ok) {
+					renderBuddyCards(data.buddies);
+					renderBuddyPagination(data.pagination);
+					currentBuddyPage = page;
+				} else {
+					showBuddyError('Failed to load buddies. Please try again.');
+				}
+			} catch (error) {
+				showBuddyError('Network error. Please check your connection.');
+			} finally {
+				// Hide loading spinner
+				hideBuddyLoading();
+			}
+		}
+		
+		// Load events from API
+		async function loadEvents(page = 1) {
+			try {
+				// Show loading spinner
+				showEventLoading();
+				
+				// Add minimum delay to make loading visible
+				const minDelay = new Promise(resolve => setTimeout(resolve, 500));
+				
+				const params = new URLSearchParams({
+					page: page,
+					limit: 12,
+					...eventFilters
+				});
+				
+				const response = await fetch(`/api/events?${params}`);
+				const data = await response.json();
+				
+				// Wait for minimum delay
+				await minDelay;
+				
+				if (response.ok) {
+					renderEventCards(data.events);
+					renderEventPagination(data.pagination);
+					currentEventPage = page;
+				} else {
+					showEventError('Failed to load events. Please try again.');
+				}
+			} catch (error) {
+				showEventError('Network error. Please check your connection.');
+			} finally {
+				// Hide loading spinner
+				hideEventLoading();
+			}
+		}
+		
+		// Render buddy cards
+		function renderBuddyCards(buddies) {
+			const container = document.getElementById('buddy-cards');
+			if (!container) return;
+			
+			if (buddies.length === 0) {
+				container.innerHTML = '<div class="col-span-full text-center py-8 text-gray-500">No buddies found matching your criteria.</div>';
+				return;
+			}
+			
+			container.innerHTML = buddies.map(b => `
+				<div class="card group bg-white rounded-2xl border border-violet-100 shadow-md hover:shadow-2xl transition-shadow p-5" 
+					 data-buddy-id="${b.id}"
+					 data-buddy-name="${b.display_name}"
+					 data-buddy-bio="${b.bio || ''}"
+					 data-buddy-interests="${b.interests || ''}"
+					 data-buddy-languages="${b.languages || ''}"
+					 data-buddy-contact="${b.contact}">
+					<div class="flex items-center gap-3 mb-3">
+						<div class="h-10 w-10 rounded-full bg-violet-600 text-white flex items-center justify-center font-semibold">
+							${(b.display_name || '?').trim().charAt(0).toUpperCase()}
+						</div>
+						<h3 class="text-lg font-semibold tracking-tight text-black">${b.display_name}</h3>
+					</div>
+					<p class="text-sm text-neutral-700 mb-3">${b.bio || ''}</p>
+					<div class="mb-2">
+						<p class="text-xs font-medium text-neutral-500 mb-1">Interests</p>
+						<div class="flex flex-wrap gap-2">
+							${(b.interests || '').split(',').map(t => t.trim()).filter(Boolean).map(t => 
+								`<span class="inline-flex items-center px-2.5 py-1 rounded-full bg-violet-500 text-white text-xs">${t}</span>`
+							).join('') || '<span class="text-xs text-neutral-500">-</span>'}
+						</div>
+					</div>
+					<div class="mb-3">
+						<p class="text-xs font-medium text-neutral-500 mb-1">Languages</p>
+						<div class="flex flex-wrap gap-2">
+							${(b.languages || '').split(',').map(t => t.trim()).filter(Boolean).map(t => 
+								`<span class="inline-flex items-center px-2.5 py-1 rounded-full border border-violet-500 text-violet-700 text-xs">${t}</span>`
+							).join('') || '<span class="text-xs text-neutral-500">-</span>'}
+						</div>
+					</div>
+					<div class="flex items-center justify-between pt-3 border-t border-violet-100">
+						<div class="text-sm"><span class="font-medium">Contact:</span> <span class="text-black">${b.contact}</span></div>
+						<% if (admin) { %>
+						<div class="flex gap-2 ml-3">
+							<button onclick="openEditBuddyModal(${b.id})" class="inline-flex items-center px-3 py-1.5 rounded-lg bg-violet-100 text-violet-700 hover:bg-violet-200 border border-violet-300 text-xs font-medium transition-colors">
+								<svg class="w-3 h-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+								</svg>
+								Edit
+							</button>
+							<form method="post" action="/admin/buddies/${b.id}/delete" onsubmit="return confirm('Delete this profile?');">
+								<input type="hidden" name="admin" value="<%= adminToken || '' %>" />
+								<button type="submit" class="inline-flex items-center px-3 py-1.5 rounded-lg bg-red-100 text-red-700 hover:bg-red-200 border border-red-300 text-xs font-medium transition-colors">
+									<svg class="w-3 h-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+										<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+									</svg>
+									Delete
+								</button>
+							</form>
+						</div>
+						<% } %>
+					</div>
+				</div>
+			`).join('');
+		}
+		
+		// Render event cards
+		function renderEventCards(events) {
+			const container = document.getElementById('event-cards');
+			if (!container) return;
+			
+			if (events.length === 0) {
+				container.innerHTML = '<div class="col-span-full text-center py-8 text-gray-500">No events found matching your criteria.</div>';
+				return;
+			}
+			
+			container.innerHTML = events.map(e => `
+				<div class="card group bg-white rounded-2xl border border-violet-100 shadow-md hover:shadow-2xl transition-shadow p-5 cursor-pointer" 
+					 data-event-id="${e.id}"
+					 data-event-title="${e.title}"
+					 data-event-message="${e.message || ''}"
+					 data-event-date="${e.date || ''}"
+					 data-event-time="${e.time || ''}"
+					 data-event-place="${e.place || ''}"
+					 data-event-category="${e.category}"
+					 data-event-languages="${e.languages || ''}"
+					 data-event-organizer-name="${e.organizer_name}"
+					 data-event-organizer-contact="${e.organizer_contact}"
+					 onclick="openEventModal(${e.id})">
+					<h3 class="text-lg font-semibold tracking-tight text-black mb-2">${e.title}</h3>
+					<p class="text-sm text-neutral-700 mb-3">${e.message || ''}</p>
+				<div class="grid grid-cols-2 gap-2 text-sm mb-3">
+						<div><span class="font-medium">When:</span> <span>${(e.date || '') + (e.time ? (' ' + e.time) : '')}</span></div>
+						<div><span class="font-medium">Where:</span> <span>${e.place || '-'}</span></div>
+				</div>
+                <div class="mb-2">
+					<p class="text-xs font-medium text-neutral-500 mb-1">Category</p>
+						<span class="inline-flex items-center px-2.5 py-1 rounded-full bg-violet-500 text-white text-xs">${e.category}</span>
+				</div>
+				<div class="mb-3">
+					<p class="text-xs font-medium text-neutral-500 mb-1">Language(s)</p>
+                    <div class="flex flex-wrap gap-2">
+							${(e.languages || '').split(',').map(t => t.trim()).filter(Boolean).map(t => 
+								`<span class="inline-flex items-center px-2.5 py-1 rounded-full border border-violet-500 text-violet-700 text-xs">${t}</span>`
+							).join('') || '<span class="text-xs text-neutral-500">-</span>'}
+					</div>
+				</div>
+					<div class="flex items-center justify-between pt-3 border-t border-violet-100">
+						<div class="text-sm"><span class="font-medium">Organizer:</span> ${e.organizer_name} — <span class="text-black">${e.organizer_contact}</span></div>
+					<% if (admin) { %>
+						<div class="flex gap-2 ml-3" onclick="event.stopPropagation();">
+							<button onclick="openEditEventModal(${e.id})" class="inline-flex items-center px-3 py-1.5 rounded-lg bg-violet-100 text-violet-700 hover:bg-violet-200 border border-violet-300 text-xs font-medium transition-colors">
+								<svg class="w-3 h-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+								</svg>
+								Edit
+							</button>
+							<form method="post" action="/admin/events/${e.id}/delete" onsubmit="return confirm('Delete this event?');">
+						<input type="hidden" name="admin" value="<%= adminToken || '' %>" />
+								<button type="submit" class="inline-flex items-center px-3 py-1.5 rounded-lg bg-red-100 text-red-700 hover:bg-red-200 border border-red-300 text-xs font-medium transition-colors">
+									<svg class="w-3 h-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+										<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+									</svg>
+									Delete
+								</button>
+					</form>
+						</div>
+					<% } %>
+				</div>
+			</div>
+			`).join('');
+		}
+		
+		// Render buddy pagination
+		function renderBuddyPagination(pagination) {
+			const container = document.getElementById('buddy-pagination');
+			if (!container) return;
+			
+			if (pagination.totalPages <= 1) {
+				container.classList.add('hidden');
+				return;
+			}
+			
+			container.classList.remove('hidden');
+			
+			let paginationHTML = '<div class="flex justify-center items-center mt-8 space-x-2">';
+			
+			// Previous button
+			if (pagination.hasPrev) {
+				paginationHTML += `<button onclick="loadBuddies(${pagination.currentPage - 1})" class="px-4 py-2 bg-violet-500 text-white rounded-md hover:bg-violet-600 transition-colors">← Previous</button>`;
+			}
+			
+			// Page numbers
+			paginationHTML += '<div class="flex space-x-1">';
+			const startPage = Math.max(1, pagination.currentPage - 2);
+			const endPage = Math.min(pagination.totalPages, pagination.currentPage + 2);
+			
+			for (let i = startPage; i <= endPage; i++) {
+				if (i === pagination.currentPage) {
+					paginationHTML += `<span class="px-3 py-2 bg-violet-600 text-white rounded-md font-medium">${i}</span>`;
+				} else {
+					paginationHTML += `<button onclick="loadBuddies(${i})" class="px-3 py-2 bg-violet-100 text-violet-700 rounded-md hover:bg-violet-200 transition-colors">${i}</button>`;
+				}
+			}
+			paginationHTML += '</div>';
+			
+			// Next button
+			if (pagination.hasNext) {
+				paginationHTML += `<button onclick="loadBuddies(${pagination.currentPage + 1})" class="px-4 py-2 bg-violet-500 text-white rounded-md hover:bg-violet-600 transition-colors">Next →</button>`;
+			}
+			
+			paginationHTML += '</div>';
+			paginationHTML += `<div class="text-center mt-4 text-sm text-gray-600">Showing ${((pagination.currentPage - 1) * pagination.itemsPerPage) + 1}-${Math.min(pagination.currentPage * pagination.itemsPerPage, pagination.totalItems)} of ${pagination.totalItems} buddies</div>`;
+			
+			container.innerHTML = paginationHTML;
+		}
+		
+		// Render event pagination
+		function renderEventPagination(pagination) {
+			const container = document.getElementById('event-pagination');
+			if (!container) return;
+			
+			if (pagination.totalPages <= 1) {
+				container.classList.add('hidden');
+				return;
+			}
+			
+			container.classList.remove('hidden');
+			
+			let paginationHTML = '<div class="flex justify-center items-center mt-8 space-x-2">';
+			
+			// Previous button
+			if (pagination.hasPrev) {
+				paginationHTML += `<button onclick="loadEvents(${pagination.currentPage - 1})" class="px-4 py-2 bg-violet-500 text-white rounded-md hover:bg-violet-600 transition-colors">← Previous</button>`;
+			}
+			
+			// Page numbers
+			paginationHTML += '<div class="flex space-x-1">';
+			const startPage = Math.max(1, pagination.currentPage - 2);
+			const endPage = Math.min(pagination.totalPages, pagination.currentPage + 2);
+			
+			for (let i = startPage; i <= endPage; i++) {
+				if (i === pagination.currentPage) {
+					paginationHTML += `<span class="px-3 py-2 bg-violet-600 text-white rounded-md font-medium">${i}</span>`;
+				} else {
+					paginationHTML += `<button onclick="loadEvents(${i})" class="px-3 py-2 bg-violet-100 text-violet-700 rounded-md hover:bg-violet-200 transition-colors">${i}</button>`;
+				}
+			}
+			paginationHTML += '</div>';
+			
+			// Next button
+			if (pagination.hasNext) {
+				paginationHTML += `<button onclick="loadEvents(${pagination.currentPage + 1})" class="px-4 py-2 bg-violet-500 text-white rounded-md hover:bg-violet-600 transition-colors">Next →</button>`;
+			}
+			
+			paginationHTML += '</div>';
+			paginationHTML += `<div class="text-center mt-4 text-sm text-gray-600">Showing ${((pagination.currentPage - 1) * pagination.itemsPerPage) + 1}-${Math.min(pagination.currentPage * pagination.itemsPerPage, pagination.totalItems)} of ${pagination.totalItems} events</div>`;
+			
+			container.innerHTML = paginationHTML;
+		}
+		
+		// Setup buddy filters
+		function setupBuddyFilters() {
+			const interestsInput = document.getElementById('buddy-interests');
+			const programInput = document.getElementById('buddy-program');
+			const languageInput = document.getElementById('buddy-language');
+			
+			if (interestsInput) {
+				interestsInput.addEventListener('input', debounce(() => {
+					buddyFilters.interests = interestsInput.value.trim();
+					loadBuddies(1);
+				}, 500));
+			}
+			
+			if (programInput) {
+				programInput.addEventListener('input', debounce(() => {
+					buddyFilters.program = programInput.value.trim();
+					loadBuddies(1);
+				}, 500));
+			}
+			
+			if (languageInput) {
+				languageInput.addEventListener('input', debounce(() => {
+					buddyFilters.language = languageInput.value.trim();
+					loadBuddies(1);
+				}, 500));
+			}
+		}
+		
+		// Setup event filters
+		function setupEventFilters() {
+			const categorySelect = document.getElementById('event-category');
+			const dateInput = document.getElementById('event-date');
+			const locationInput = document.getElementById('event-location');
+			const languageInput = document.getElementById('event-language');
+			
+			if (categorySelect) {
+				categorySelect.addEventListener('change', () => {
+					eventFilters.category = categorySelect.value;
+					loadEvents(1);
+				});
+			}
+			
+			if (dateInput) {
+				dateInput.addEventListener('change', () => {
+					eventFilters.date = dateInput.value;
+					loadEvents(1);
+				});
+			}
+			
+			if (locationInput) {
+				locationInput.addEventListener('input', debounce(() => {
+					eventFilters.location = locationInput.value.trim();
+					loadEvents(1);
+				}, 500));
+			}
+			
+			if (languageInput) {
+				languageInput.addEventListener('input', debounce(() => {
+					eventFilters.language = languageInput.value.trim();
+					loadEvents(1);
+				}, 500));
+			}
+		}
+		
+		// Debounce function to limit API calls
+		function debounce(func, wait) {
+			let timeout;
+			return function executedFunction(...args) {
+				const later = () => {
+					clearTimeout(timeout);
+					func(...args);
+				};
+				clearTimeout(timeout);
+				timeout = setTimeout(later, wait);
+			};
+		}
+		
+		// Loading and Error Handling Functions
+		function showBuddyLoading() {
+			const loading = document.getElementById('buddy-loading');
+			const cards = document.getElementById('buddy-cards');
+			const pagination = document.getElementById('buddy-pagination');
+			
+			if (loading) loading.classList.remove('hidden');
+			if (cards) cards.classList.add('hidden');
+			if (pagination) pagination.classList.add('hidden');
+		}
+		
+		function hideBuddyLoading() {
+			const loading = document.getElementById('buddy-loading');
+			const cards = document.getElementById('buddy-cards');
+			
+			if (loading) loading.classList.add('hidden');
+			if (cards) cards.classList.remove('hidden');
+		}
+		
+		function showBuddyError(message) {
+			const container = document.getElementById('buddy-cards');
+			if (container) {
+				container.innerHTML = `
+					<div class="col-span-full text-center py-8">
+						<div class="text-red-500 mb-2">
+							<svg class="w-12 h-12 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+							</svg>
+        </div>
+						<p class="text-red-600 font-medium">${message}</p>
+						<button onclick="loadBuddies(currentBuddyPage)" class="mt-4 px-4 py-2 bg-violet-500 text-white rounded-md hover:bg-violet-600 transition-colors">
+							Try Again
+						</button>
+					</div>
+				`;
+			}
+		}
+		
+		function showEventLoading() {
+			const loading = document.getElementById('event-loading');
+			const cards = document.getElementById('event-cards');
+			const pagination = document.getElementById('event-pagination');
+			
+			if (loading) loading.classList.remove('hidden');
+			if (cards) cards.classList.add('hidden');
+			if (pagination) pagination.classList.add('hidden');
+		}
+		
+		function hideEventLoading() {
+			const loading = document.getElementById('event-loading');
+			const cards = document.getElementById('event-cards');
+			
+			if (loading) loading.classList.add('hidden');
+			if (cards) cards.classList.remove('hidden');
+		}
+		
+		function showEventError(message) {
+			const container = document.getElementById('event-cards');
+			if (container) {
+				container.innerHTML = `
+					<div class="col-span-full text-center py-8">
+						<div class="text-red-500 mb-2">
+							<svg class="w-12 h-12 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+							</svg>
+						</div>
+						<p class="text-red-600 font-medium">${message}</p>
+						<button onclick="loadEvents(currentEventPage)" class="mt-4 px-4 py-2 bg-violet-500 text-white rounded-md hover:bg-violet-600 transition-colors">
+							Try Again
+						</button>
+					</div>
+				`;
+			}
+		}
+		
+		// Create Event Modal Functions
+		function openCreateEventModal() {
+			document.getElementById('createEventModal').classList.remove('hidden');
+			document.getElementById('createEventTitle').focus();
+		}
+		
+		function closeCreateEventModal() {
+			document.getElementById('createEventModal').classList.add('hidden');
+			// Clear form
+			document.getElementById('createEventForm').reset();
+		}
+		
+		// Close create event modal when clicking outside
+		document.getElementById('createEventModal').addEventListener('click', function(e) {
+			if (e.target === this) {
+				closeCreateEventModal();
+			}
+		});
+		
+		// Create Buddy Modal Functions
+		function openCreateBuddyModal() {
+			document.getElementById('createBuddyModal').classList.remove('hidden');
+			document.getElementById('createBuddyName').focus();
+			// Reset bio counter
+			updateCreateBioCounter();
+		}
+		
+		function updateCreateBioCounter() {
+			const bioTextarea = document.getElementById('createBuddyBio');
+			const counter = document.getElementById('createBioCounter');
+			const length = bioTextarea.value.length;
+			counter.textContent = length;
+			
+			// Change color based on length
+			if (length > 140) {
+				counter.className = 'text-red-500 font-medium';
+			} else if (length > 120) {
+				counter.className = 'text-yellow-500 font-medium';
+			} else {
+				counter.className = 'text-gray-500';
+			}
+		}
+		
+		function closeCreateBuddyModal() {
+			document.getElementById('createBuddyModal').classList.add('hidden');
+			// Clear form and messages
+			document.getElementById('createBuddyForm').reset();
+			document.getElementById('createBuddyError').classList.add('hidden');
+			document.getElementById('createBuddySuccess').classList.add('hidden');
+			updateCreateBioCounter();
+		}
+		
+		// Handle create buddy form submission
+		document.getElementById('createBuddyForm').addEventListener('submit', function(e) {
+			e.preventDefault();
+			
+			const formData = new FormData(this);
+			const submitButton = this.querySelector('button[type="submit"]');
+			const originalText = submitButton.textContent;
+			
+			// Hide previous messages
+			document.getElementById('createBuddyError').classList.add('hidden');
+			document.getElementById('createBuddySuccess').classList.add('hidden');
+			
+			// Show loading state
+			submitButton.disabled = true;
+			submitButton.innerHTML = `
+				<div class="flex items-center">
+					<div class="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"></div>
+					Creating...
+				</div>
+			`;
+			
+			fetch('/buddies', {
+				method: 'POST',
+				body: formData
+			})
+			.then(response => {
+				if (response.ok) {
+					// Show success message
+					document.getElementById('createBuddySuccess').textContent = 'Buddy profile created successfully!';
+					document.getElementById('createBuddySuccess').classList.remove('hidden');
+					
+					// Close modal and reload buddies after 1 second
+					setTimeout(() => {
+						closeCreateBuddyModal();
+						loadBuddies(1);
+					}, 1000);
+				} else {
+					return response.text().then(text => {
+						throw new Error(text || 'Failed to create buddy profile');
+					});
+				}
+			})
+			.catch(error => {
+				document.getElementById('createBuddyError').textContent = error.message;
+				document.getElementById('createBuddyError').classList.remove('hidden');
+			})
+			.finally(() => {
+				// Reset button state
+				submitButton.disabled = false;
+				submitButton.textContent = originalText;
+			});
+		});
+		
+		// Handle create event form submission
+		document.getElementById('createEventForm').addEventListener('submit', function(e) {
+			e.preventDefault();
+			
+			const formData = new FormData(this);
+			const submitButton = this.querySelector('button[type="submit"]');
+			const originalText = submitButton.textContent;
+			
+			// Show loading state
+			submitButton.disabled = true;
+			submitButton.innerHTML = `
+				<div class="flex items-center">
+					<div class="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"></div>
+					Posting...
+				</div>
+			`;
+			
+			fetch('/events', {
+				method: 'POST',
+				body: formData
+			})
+			.then(response => {
+				if (response.ok) {
+					// Close modal and reload events
+					closeCreateEventModal();
+					loadEvents(1);
+				} else {
+					return response.text().then(text => {
+						throw new Error(text || 'Failed to create event');
+					});
+				}
+			})
+			.catch(error => {
+				alert('Error creating event: ' + error.message);
+			})
+			.finally(() => {
+				// Reset button state
+				submitButton.disabled = false;
+				submitButton.textContent = originalText;
+			});
+		});
+		
+		// Close create buddy modal when clicking outside
+		document.getElementById('createBuddyModal').addEventListener('click', function(e) {
+			if (e.target === this) {
+				closeCreateBuddyModal();
+			}
+		});
+		
+		// Event Modal Functions
+		function openEventModal(eventId) {
+			// Find the event data from the DOM
+			const eventCard = document.querySelector(`[onclick="openEventModal(${eventId})"]`);
+			if (!eventCard) return;
+			
+			const title = eventCard.querySelector('h3').textContent;
+			const message = eventCard.querySelector('p').textContent;
+			const whenElement = eventCard.querySelector('div:has(span:contains("When:"))');
+			const whereElement = eventCard.querySelector('div:has(span:contains("Where:"))');
+			const categoryElement = eventCard.querySelector('span.bg-violet-500');
+			const languagesElements = eventCard.querySelectorAll('span.border-violet-500');
+			const organizerElement = eventCard.querySelector('div:has(span:contains("Organizer:"))');
+			
+			const when = whenElement ? whenElement.textContent.replace('When: ', '') : 'TBD';
+			const where = whereElement ? whereElement.textContent.replace('Where: ', '') : 'Location TBD';
+			const category = categoryElement ? categoryElement.textContent : 'Other';
+			const languages = Array.from(languagesElements).map(el => el.textContent).join(', ');
+			const organizer = organizerElement ? organizerElement.textContent : '';
+			
+			document.getElementById('eventModalTitle').textContent = title;
+			document.getElementById('eventOrganizerName').textContent = organizer.split(' — ')[0] || '';
+			document.getElementById('eventOrganizerContact').textContent = organizer.split(' — ')[1] || '';
+			
+			const content = document.getElementById('eventModalContent');
+			content.innerHTML = `
+				<div class="space-y-4">
+					<div>
+						<h4 class="font-semibold text-gray-700 mb-2">Description</h4>
+						<p class="text-gray-600">${message || 'No description provided.'}</p>
+					</div>
+					
+					<div class="grid grid-cols-2 gap-4">
+						<div>
+							<h4 class="font-semibold text-gray-700 mb-2">When</h4>
+							<p class="text-gray-600">${when}</p>
+						</div>
+						<div>
+							<h4 class="font-semibold text-gray-700 mb-2">Where</h4>
+							<p class="text-gray-600">${where}</p>
+						</div>
+					</div>
+					
+					<div>
+						<h4 class="font-semibold text-gray-700 mb-2">Category</h4>
+						<span class="inline-flex items-center px-3 py-1 rounded-full bg-violet-500 text-white text-sm">${category}</span>
+					</div>
+					
+					${languages ? `
+					<div>
+						<h4 class="font-semibold text-gray-700 mb-2">Languages</h4>
+						<div class="flex flex-wrap gap-2">
+							${languages.split(',').map(lang => 
+								`<span class="inline-flex items-center px-2.5 py-1 rounded-full border border-violet-500 text-violet-700 text-sm">${lang.trim()}</span>`
+							).join('')}
+						</div>
+					</div>
+					` : ''}
+        </div>
+			`;
+			
+			document.getElementById('eventModal').classList.remove('hidden');
+		}
+		
+		function closeEventModal() {
+			document.getElementById('eventModal').classList.add('hidden');
+		}
+		
+		function copyContactInfo() {
+			const contact = document.getElementById('eventOrganizerContact').textContent;
+			navigator.clipboard.writeText(contact).then(() => {
+				alert('Contact information copied to clipboard!');
+			}).catch(() => {
+				alert('Failed to copy contact information.');
+			});
+		}
+		
+		// Close event modal when clicking outside
+		document.getElementById('eventModal').addEventListener('click', function(e) {
+			if (e.target === this) {
+				closeEventModal();
+			}
+		});
+		
+		// Edit Modal Functions
+		function openEditBuddyModal(buddyId) {
+			// Find the buddy data from the DOM using data attributes
+			const buddyCard = document.querySelector(`[data-buddy-id="${buddyId}"]`);
+			if (!buddyCard) return;
+			
+			// Debug: Check admin token value
+			const adminInput = document.querySelector('#editBuddyForm input[name="admin"]');
+			
+			// Clear previous messages
+			document.getElementById('editBuddyError').classList.add('hidden');
+			document.getElementById('editBuddySuccess').classList.add('hidden');
+			
+			// Get data from attributes
+			const name = buddyCard.dataset.buddyName || '';
+			const bio = buddyCard.dataset.buddyBio || '';
+			const interests = buddyCard.dataset.buddyInterests || '';
+			const languages = buddyCard.dataset.buddyLanguages || '';
+			const contact = buddyCard.dataset.buddyContact || '';
+			
+			document.getElementById('editBuddyName').value = name;
+			document.getElementById('editBuddyBio').value = bio;
+			document.getElementById('editBuddyInterests').value = interests;
+			document.getElementById('editBuddyLanguages').value = languages;
+			document.getElementById('editBuddyContact').value = contact;
+			
+			document.getElementById('editBuddyForm').action = `/admin/buddies/${buddyId}/edit`;
+			document.getElementById('editBuddyModal').classList.remove('hidden');
+		}
+		
+		function closeEditBuddyModal() {
+			document.getElementById('editBuddyModal').classList.add('hidden');
+		}
+		
+		function openEditEventModal(eventId) {
+			// Find the event data from the DOM using data attributes
+			const eventCard = document.querySelector(`[data-event-id="${eventId}"]`);
+			if (!eventCard) return;
+			
+			// Clear previous messages
+			document.getElementById('editEventError').classList.add('hidden');
+			document.getElementById('editEventSuccess').classList.add('hidden');
+			
+			// Get data from attributes
+			const title = eventCard.dataset.eventTitle || '';
+			const message = eventCard.dataset.eventMessage || '';
+			const date = eventCard.dataset.eventDate || '';
+			const time = eventCard.dataset.eventTime || '';
+			const place = eventCard.dataset.eventPlace || '';
+			const category = eventCard.dataset.eventCategory || 'Other';
+			const languages = eventCard.dataset.eventLanguages || '';
+			const organizerName = eventCard.dataset.eventOrganizerName || '';
+			const organizerContact = eventCard.dataset.eventOrganizerContact || '';
+			
+			document.getElementById('editEventTitle').value = title;
+			document.getElementById('editEventMessage').value = message;
+			document.getElementById('editEventDate').value = date;
+			document.getElementById('editEventTime').value = time;
+			document.getElementById('editEventPlace').value = place;
+			document.getElementById('editEventCategory').value = category;
+			document.getElementById('editEventLanguages').value = languages;
+			document.getElementById('editEventOrganizerName').value = organizerName;
+			document.getElementById('editEventOrganizerContact').value = organizerContact;
+			
+			document.getElementById('editEventForm').action = `/admin/events/${eventId}/edit`;
+			document.getElementById('editEventModal').classList.remove('hidden');
+		}
+		
+		function closeEditEventModal() {
+			document.getElementById('editEventModal').classList.add('hidden');
+		}
+		
+		// Close edit modals when clicking outside
+		document.getElementById('editBuddyModal').addEventListener('click', function(e) {
+			if (e.target === this) {
+				closeEditBuddyModal();
+			}
+		});
+		
+		document.getElementById('editEventModal').addEventListener('click', function(e) {
+			if (e.target === this) {
+				closeEditEventModal();
+			}
+		});
+		
+		// Handle AJAX form submissions
+		document.getElementById('editBuddyForm').addEventListener('submit', function(e) {
+			e.preventDefault();
+			
+			const formData = new FormData(this);
+			const action = this.action;
+			const submitButton = this.querySelector('button[type="submit"]');
+			const originalText = submitButton.textContent;
+			
+			
+			// Hide previous messages
+			document.getElementById('editBuddyError').classList.add('hidden');
+			document.getElementById('editBuddySuccess').classList.add('hidden');
+			
+			// Show loading state
+			submitButton.disabled = true;
+			submitButton.innerHTML = `
+				<div class="flex items-center">
+					<div class="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"></div>
+					Updating...
+				</div>
+			`;
+			
+			fetch(action, {
+				method: 'POST',
+				body: formData
+			})
+			.then(response => {
+				// Check if response is ok (status 200-299)
+				if (!response.ok) {
+					// For error responses, try to parse JSON
+					return response.json().then(errorData => {
+						throw new Error(errorData.error || 'Server error occurred');
+					});
+				}
+				return response.json();
+			})
+			.then(data => {
+				if (data.success) {
+					// Show success message
+					document.getElementById('editBuddySuccess').textContent = data.message;
+					document.getElementById('editBuddySuccess').classList.remove('hidden');
+					
+					// Close modal after 1 second and reload buddies
+					setTimeout(() => {
+						closeEditBuddyModal();
+						loadBuddies(currentBuddyPage);
+					}, 1000);
+				} else {
+					// Show error message
+					document.getElementById('editBuddyError').textContent = data.error;
+					document.getElementById('editBuddyError').classList.remove('hidden');
+				}
+			})
+			.catch(error => {
+				// Show the specific error message from server
+				document.getElementById('editBuddyError').textContent = error.message;
+				document.getElementById('editBuddyError').classList.remove('hidden');
+			})
+			.finally(() => {
+				// Reset button state
+				submitButton.disabled = false;
+				submitButton.textContent = originalText;
+			});
+		});
+		
+		document.getElementById('editEventForm').addEventListener('submit', function(e) {
+			e.preventDefault();
+			
+			const formData = new FormData(this);
+			const action = this.action;
+			const submitButton = this.querySelector('button[type="submit"]');
+			const originalText = submitButton.textContent;
+			
+			// Hide previous messages
+			document.getElementById('editEventError').classList.add('hidden');
+			document.getElementById('editEventSuccess').classList.add('hidden');
+			
+			// Show loading state
+			submitButton.disabled = true;
+			submitButton.innerHTML = `
+				<div class="flex items-center">
+					<div class="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"></div>
+					Updating...
+				</div>
+			`;
+			
+			fetch(action, {
+				method: 'POST',
+				body: formData
+			})
+			.then(response => {
+				// Check if response is ok (status 200-299)
+				if (!response.ok) {
+					// For error responses, try to parse JSON
+					return response.json().then(errorData => {
+						throw new Error(errorData.error || 'Server error occurred');
+					});
+				}
+				return response.json();
+			})
+			.then(data => {
+				if (data.success) {
+					// Show success message
+					document.getElementById('editEventSuccess').textContent = data.message;
+					document.getElementById('editEventSuccess').classList.remove('hidden');
+					
+					// Close modal after 1 second and reload events
+					setTimeout(() => {
+						closeEditEventModal();
+						loadEvents(currentEventPage);
+					}, 1000);
+				} else {
+					// Show error message
+					document.getElementById('editEventError').textContent = data.error;
+					document.getElementById('editEventError').classList.remove('hidden');
+				}
+			})
+			.catch(error => {
+				// Show the specific error message from server
+				document.getElementById('editEventError').textContent = error.message;
+				document.getElementById('editEventError').classList.remove('hidden');
+			})
+			.finally(() => {
+				// Reset button state
+				submitButton.disabled = false;
+				submitButton.textContent = originalText;
+			});
+		});
+		
+		// Admin Functions with localStorage
+		const ADMIN_CODE = 'UZH2025';
+		const ADMIN_STORAGE_KEY = 'unibuddy_admin_logged_in';
+		
+		// Check if admin is logged in on page load
+		function checkAdminStatus() {
+			const isLoggedIn = localStorage.getItem(ADMIN_STORAGE_KEY) === 'true';
+			updateAdminButton(isLoggedIn);
+			updateNavigationLinks(isLoggedIn);
+			return isLoggedIn;
+		}
+		
+		// Update navigation links to include admin parameter when logged in
+		function updateNavigationLinks(isLoggedIn) {
+			if (isLoggedIn) {
+				// Update header navigation links
+				const headerLinks = document.querySelectorAll('header nav a');
+				headerLinks.forEach(link => {
+					const url = new URL(link.href);
+					url.searchParams.set('admin', ADMIN_CODE);
+					link.href = url.toString();
+				});
+				
+				// Update mobile navigation links
+				const mobileLinks = document.querySelectorAll('.mobile-menu-link');
+				mobileLinks.forEach(link => {
+					const url = new URL(link.href);
+					url.searchParams.set('admin', ADMIN_CODE);
+					link.href = url.toString();
+				});
+				
+				// Update footer links
+				const footerLinks = document.querySelectorAll('footer a');
+				footerLinks.forEach(link => {
+					if (link.href.includes('tab=')) {
+						const url = new URL(link.href);
+						url.searchParams.set('admin', ADMIN_CODE);
+						link.href = url.toString();
+					}
+				});
+			}
+		}
+		
+		// Update admin button based on login status
+		function updateAdminButton(isLoggedIn) {
+			const button = document.getElementById('adminButton');
+			const buttonText = document.getElementById('adminButtonText');
+			
+			if (isLoggedIn) {
+				buttonText.textContent = 'Admin Logout';
+				button.className = 'inline-flex items-center px-3 py-1.5 rounded-md bg-red-500 text-white hover:bg-red-600 text-sm font-medium transition-colors';
+			} else {
+				buttonText.textContent = 'Admin Console';
+				button.className = 'inline-flex items-center px-3 py-1.5 rounded-md border border-white text-white hover:bg-white hover:text-violet-600 text-sm font-medium transition-colors';
+			}
+		}
+		
+		// Handle admin button click
+		function handleAdminAction() {
+			const isLoggedIn = localStorage.getItem(ADMIN_STORAGE_KEY) === 'true';
+			
+			if (isLoggedIn) {
+				showLogoutModal();
+			} else {
+				showAdminPopup();
+			}
+		}
+		
+		// Admin Modal Functions
+		function showAdminPopup() {
+			document.getElementById('adminModal').classList.remove('hidden');
+			document.getElementById('adminCode').focus();
+		}
+
+		function hideAdminPopup() {
+			document.getElementById('adminModal').classList.add('hidden');
+			document.getElementById('adminCode').value = '';
+		}
+		
+		function showLogoutModal() {
+			document.getElementById('adminLogoutModal').classList.remove('hidden');
+		}
+		
+		function hideLogoutModal() {
+			document.getElementById('adminLogoutModal').classList.add('hidden');
+		}
+
+		function verifyAdminCode() {
+			const code = document.getElementById('adminCode').value;
+			if (code === ADMIN_CODE) {
+				// Save to localStorage
+				localStorage.setItem(ADMIN_STORAGE_KEY, 'true');
+				// Redirect to admin mode
+				const currentUrl = new URL(window.location);
+				currentUrl.searchParams.set('admin', ADMIN_CODE);
+				window.location.href = currentUrl.toString();
+			} else {
+				alert('Invalid verification code. Please try again.');
+				document.getElementById('adminCode').value = '';
+				document.getElementById('adminCode').focus();
+			}
+		}
+		
+		function logoutAdmin() {
+			// Remove from localStorage
+			localStorage.removeItem(ADMIN_STORAGE_KEY);
+			// Remove admin parameter from current URL and redirect
+			const currentUrl = new URL(window.location);
+			currentUrl.searchParams.delete('admin');
+			window.location.href = currentUrl.toString();
+		}
+
+		// Close modal when clicking outside
+		document.getElementById('adminModal').addEventListener('click', function(e) {
+			if (e.target === this) {
+				hideAdminPopup();
+			}
+		});
+
+		// Handle Enter key in input field
+		document.getElementById('adminCode').addEventListener('keypress', function(e) {
+			if (e.key === 'Enter') {
+				verifyAdminCode();
+			}
+		});
+		
+		// Handle delete form submissions
+		document.addEventListener('submit', function(e) {
+			if (e.target.matches('form[action*="/delete"]')) {
+				e.preventDefault();
+				
+				const form = e.target;
+				const action = form.action;
+				const formData = new FormData(form);
+				const deleteButton = form.querySelector('button[type="submit"]');
+				const originalText = deleteButton.textContent;
+				
+				if (confirm('Are you sure you want to delete this item?')) {
+					// Show loading state
+					deleteButton.disabled = true;
+					deleteButton.innerHTML = `
+						<div class="flex items-center">
+							<div class="animate-spin rounded-full h-3 w-3 border-b-2 border-red-700 mr-1"></div>
+							Deleting...
+						</div>
+					`;
+					
+					fetch(action, {
+						method: 'POST',
+						body: formData
+					})
+					.then(response => {
+						if (response.ok) {
+							// Reload the appropriate data
+							const currentTab = '<%= tab %>';
+							if (currentTab === 'buddies') {
+								loadBuddies(currentBuddyPage);
+							} else if (currentTab === 'events') {
+								loadEvents(currentEventPage);
+							}
+						} else {
+							alert('Failed to delete item');
+						}
+					})
+					.catch(error => {
+						console.error('Delete error:', error);
+						alert('Error deleting item');
+					})
+					.finally(() => {
+						// Reset button state
+						deleteButton.disabled = false;
+						deleteButton.textContent = originalText;
+					});
+				}
+			}
+		});
+	</script>
+</body>
+</html>
+

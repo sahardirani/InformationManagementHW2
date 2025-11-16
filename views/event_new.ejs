@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>Post Event Intention</title>
+	<link rel="stylesheet" href="/styles.css" />
+	<script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-white text-black">
+    <header class="border-b border-orange-600 bg-orange-500 text-white">
+        <div class="max-w-3xl mx-auto px-4 py-4">
+            <h1 class="text-xl font-semibold tracking-tight">Post an Event Intention</h1>
+        </div>
+    </header>
+    <main class="max-w-3xl mx-auto px-4 py-6">
+        <form method="post" action="/events" class="space-y-4">
+            <label class="block">Title*
+                <input class="mt-1 w-full px-3 py-2 rounded-md border border-orange-500 bg-white text-black" name="title" required maxlength="80" placeholder="Going to XYZ Party" />
+            </label>
+            <label class="block">Short message (≤280)
+                <textarea class="mt-1 w-full px-3 py-2 rounded-md border border-orange-500 bg-white text-black" name="message" maxlength="280" placeholder="Hello, I'm going to ... who wants to join?"></textarea>
+            </label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <label class="block">Date
+                    <input class="mt-1 w-full px-3 py-2 rounded-md border border-orange-500 bg-white text-black" type="date" name="date" />
+                </label>
+                <label class="block">Time
+                    <input class="mt-1 w-full px-3 py-2 rounded-md border border-orange-500 bg-white text-black" type="time" name="time" />
+                </label>
+            </div>
+            <label class="block">Place
+                <input class="mt-1 w-full px-3 py-2 rounded-md border border-orange-500 bg-white text-black" name="place" placeholder="Location text" />
+            </label>
+            <label class="block">Category
+                <select class="mt-1 w-full px-3 py-2 rounded-md border border-orange-500 bg-white text-black" name="category">
+                    <option>Parties</option>
+                    <option>Study</option>
+                    <option>Sports</option>
+                    <option>Culture</option>
+                    <option>Other</option>
+                </select>
+            </label>
+            <label class="block">Language(s) (comma-separated tags)
+                <input class="mt-1 w-full px-3 py-2 rounded-md border border-orange-500 bg-white text-black" name="languages" placeholder="EN,DE" />
+            </label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <label class="block">Organizer Name*
+                    <input class="mt-1 w-full px-3 py-2 rounded-md border border-orange-500 bg-white text-black" name="organizer_name" required />
+                </label>
+                <label class="block">Contact*
+                    <input class="mt-1 w-full px-3 py-2 rounded-md border border-orange-500 bg-white text-black" name="organizer_contact" required placeholder="email or handle" />
+                </label>
+            </div>
+            <div class="flex items-center gap-3">
+                <button type="submit" class="inline-flex items-center px-4 py-2 rounded-md bg-orange-500 text-white hover:bg-orange-600">Submit</button>
+                <a class="inline-flex items-center px-4 py-2 rounded-md border border-orange-500 text-orange-700 bg-white hover:bg-orange-50" href="/?tab=events">Cancel</a>
+            </div>
+        </form>
+    </main>
+    <footer class="border-t border-orange-600 bg-orange-500 text-white mt-8">
+        <div class="max-w-3xl mx-auto px-4 py-4 flex items-center gap-3">
+            <a href="/?tab=about" class="inline-flex items-center px-4 py-2 rounded-md bg-white text-orange-600 hover:bg-orange-100">About / Privacy</a>
+        </div>
+    </footer>
+</body>
+</html>
+
